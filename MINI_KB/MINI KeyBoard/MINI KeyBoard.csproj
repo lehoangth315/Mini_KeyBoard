@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{8ECD0B62-1013-445F-9599-86098B05A9C8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MINI KeyBoard</RootNamespace>
+    <AssemblyName>MINI KeyBoard</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationIcon>MINI KeyBoard.ico</ApplicationIcon>
+    <StartupObject>HIDTester.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="HidLibrary">
+      <HintPath>..\..\Release\HidLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HIDTester\AutoSizeFormClass.cs" />
+    <Compile Include="HIDTester\BasicKeys.cs" />
+    <Compile Include="HIDTester\FormMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HIDTester\FormMain.Designer.cs">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HIDTester\FunKey.cs" />
+    <Compile Include="HIDTester\HidLib.cs" />
+    <Compile Include="HIDTester\LayerFun.cs" />
+    <Compile Include="HIDTester\LEDkey.cs" />
+    <Compile Include="HIDTester\MouseKey.cs" />
+    <Compile Include="HIDTester\MULKey.cs" />
+    <Compile Include="HIDTester\Program.cs" />
+    <Compile Include="HIDTester\Properties\Resources.cs" />
+    <Compile Include="HIDTester\Properties\Settings.Designer.cs">
+      <DependentUpon>Settings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="HID\CREATIONDISPOSITION.cs" />
+    <Compile Include="HID\DESIREDACCESS.cs" />
+    <Compile Include="HID\DEV_BROADCAST_DEVICEINTERFACE.cs" />
+    <Compile Include="HID\DEV_BROADCAST_HDR.cs" />
+    <Compile Include="HID\DIGCF.cs" />
+    <Compile Include="HID\FLAGSANDATTRIBUTES.cs" />
+    <Compile Include="HID\Hid.cs" />
+    <Compile Include="HID\HIDD_ATTRIBUTES.cs" />
+    <Compile Include="HID\HIDP_CAPS.cs" />
+    <Compile Include="HID\report.cs" />
+    <Compile Include="HID\SP_DEVICE_INTERFACE_DATA.cs" />
+    <Compile Include="HID\SP_DEVICE_INTERFACE_DETAIL_DATA.cs" />
+    <Compile Include="HID\SP_DEVINFO_DATA.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="HIDTester\BasicKeys.resources" />
+    <EmbeddedResource Include="HIDTester\FormMain.resources" />
+    <EmbeddedResource Include="HIDTester\FunKey.resources" />
+    <EmbeddedResource Include="HIDTester\LayerFun.resources" />
+    <EmbeddedResource Include="HIDTester\LEDkey.resources" />
+    <EmbeddedResource Include="HIDTester\MouseKey.resources" />
+    <EmbeddedResource Include="HIDTester\MULKey.resources" />
+    <EmbeddedResource Include="HIDTester\Properties\Resources.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="HIDTester\Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
